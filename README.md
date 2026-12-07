@@ -8,7 +8,13 @@
 
 ## 安装
 
-本机需要 macOS 14 或更新版本、Codex 桌面 App 以及 Apple 命令行工具（首次可运行 `xcode-select --install`）。
+[下载 Mac 版](https://github.com/yige-yige/codex-task-note/releases/latest/download/CodexTaskNote-macOS.dmg)（Apple Silicon）。打开 DMG，把「任务便利贴」拖进「应用程序」，打开 Codex 桌面 App 后启动便利贴，在菜单栏点击「N 项待处理」。
+
+此版本使用临时签名，未经 Apple 公证。第一次打开可能需要在「系统设置 → 隐私与安全性」中确认。查看[安装说明](https://yige-yige.github.io/codex-task-note/#install)及[发行说明与校验值](https://github.com/yige-yige/codex-task-note/releases/latest)。
+
+<details><summary>从源码安装</summary>
+
+本机需要 Apple 命令行工具。未安装时先运行 `xcode-select --install` 并完成安装。已安装时直接执行以下命令。
 
 ```sh
 git clone https://github.com/yige-yige/codex-task-note.git
@@ -17,7 +23,7 @@ cd codex-task-note
 open "build/Codex 便利贴.app"
 ```
 
-打开桌面 Codex，菜单栏会显示「N 项待处理」。请保留构建出来的 App，也可以把它移入个人 Applications 文件夹。
+</details>
 
 ## 兼容性
 

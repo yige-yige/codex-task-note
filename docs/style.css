@@ -69,3 +69,13 @@
   .note-window { width: 82%; }
   .hero > * { min-width: 0; }
 }
+
+.download-compat { font-size: 13px; line-height: 1.55; color: #556052; margin: 10px 0 0; }
+.install-help { font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.footer-download { text-align: right; }
+.footer-download .primary { display: inline-block; }
+#install details { margin-top: 24px; }
+@media (max-width: 520px) {
+  footer { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .footer-download { text-align: left; }
+}

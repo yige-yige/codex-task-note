@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf9f5"><title>任务便利贴 · Mac 的 Codex 窗口管理工具</title><meta name="description" content="同时跑几个 Codex 任务，却不想一直盯着进度。开在 Mac 菜单栏的 Codex 菜单管理工具，菜单栏汇总待处理数量，便利贴展示下一步和用时。"><link rel="stylesheet" href="style.css"></head><body>
 <header><a class="brand" href="#top"><i aria-hidden="true"></i>任务便利贴</a><nav><a href="#uses">使用场景</a><a href="#install">安装</a><a href="https://github.com/yige-yige/codex-task-note">GitHub ↗</a></nav></header>
-<main id="top"><section class="hero"><div><p class="platform">macOS 菜单栏工具 <span> / </span> Codex</p><h1>同时跑几个<br>Codex 任务，<br><em>也能心里有数。</em></h1><p class="lead">任务分散在几个窗口里，怎么顾得上？打开菜单栏，任务状态和用时一目了然。便利贴放在角落，一眼知道该切到哪个任务窗口，或留到下一轮继续。</p><div class="actions"><a class="primary" href="#install">马上装进菜单栏 ↳</a><a class="secondary" href="https://github.com/yige-yige/codex-task-note">看在 GitHub 上源码 ↗</a></div></div><figure>
+<main id="top"><section class="hero"><div><p class="platform">macOS 菜单栏工具 <span> / </span> Codex</p><h1>同时跑几个<br>Codex 任务，<br><em>也能心里有数。</em></h1><p class="lead">任务分散在几个窗口里，怎么顾得上？打开菜单栏，任务状态和用时一目了然。便利贴放在角落，一眼知道该切到哪个任务窗口，或留到下一轮继续。</p><div class="actions"><a class="primary" href="https://github.com/yige-yige/codex-task-note/releases/latest/download/CodexTaskNote-macOS.dmg">下载 Mac 版</a><a class="secondary" href="https://github.com/yige-yige/codex-task-note">在 GitHub 查看源码</a></div><p class="download-compat">Apple Silicon（M 系列） · 需要本机 Codex 桌面 App<br>实测 macOS 27.0.1，最低构建目标为 macOS 14。</p><a class="install-help" href="#install">首次打开与安装说明</a></div><figure>
   <div class="screen" role="img" aria-label="Codex 对话窗口前，菜单栏显示 1 项待处理。右侧便利贴显示竞品定价对照等我审阅，文献方法对照本轮进行中。">
     <div class="menu-strip" aria-hidden="true"><strong>Codex</strong><span>1 项待处理</span></div>
     <img class="client-window" src="media/codex-window.webp" width="1151" height="785" alt="">
@@ -14,7 +14,13 @@
 <article class="story"><strong>写论文</strong><div><h3>改正文时，也能顾上文献整理</h3><p>让 Codex 对照几篇论文的研究方法，自己切回文档改正文。便利贴会留在角落，结果出来时，菜单栏会知道该切回哪个任务。</p></div><div class="sample">文献方法对照<small><i class="blue"></i>进行中。08:12</small></div></article>
 <article class="story"><strong>做调研</strong><div><h3>对照表看完了，追问留到访谈后</h3><p>你还想追问一个价格差异，下一场访谈却要开始了。点一下书签，下一轮回来继续追问。</p></div><div class="sample">竞品定价对照<small><i></i>等我审阅。03:34</small></div></article>
 <article class="story"><strong>做开发</strong><div><h3>切回编辑器，也知道哪个任务出了结果</h3><p>让一个对话排查导出报错，另一个补测试。菜单栏出现待处理数量时，点便利贴就能回到对应的任务窗口。</p></div><div class="sample">排查导出报错<small><i></i>已完成。02:19</small></div></article></section>
-<section id="install"><div><h2 class="sectionTitle">装进你的菜单栏</h2><p>首版从源码安装。需要 macOS 14 或更高版本、本机 Codex 桌面 App 和 Apple Command Line Tools。</p><details open><summary>安装说明</summary><p>源码安装有下列操作：</p><ol class="install-steps">
+<section id="install"><div><h2 class="sectionTitle">装进你的菜单栏</h2><ol class="install-steps">
+  <li>双击下载的 <strong>CodexTaskNote-macOS.dmg</strong>。</li>
+  <li>把黄色的「任务便利贴」拖入同一窗口里的「应用程序」文件夹。</li>
+  <li>打开本机 Codex 桌面 App，发起一项任务。再从「应用程序」打开「任务便利贴」，点击菜单栏上的「N 项待处理」即可查看。</li>
+</ol>
+<p><strong>首次打开：</strong>此版本使用临时签名，尚未获得 Apple 公证。若 macOS 提示无法验证开发者，请先核对下载来源；确认信任后，可在「系统设置 → 隐私与安全性」中为「任务便利贴」选择「仍要打开」。<a class="install-help" href="https://support.apple.com/zh-cn/102445">Apple 操作说明 ↗</a></p>
+<details><summary>从源码安装</summary><p>仅源码安装需要 Apple 命令行工具。未安装的用户请先完成第 1 步，已安装的用户直接从第 2 步开始。</p><ol class="install-steps">
   <li><strong>安装 Apple 命令行工具</strong>
     <p>打开 Mac 上的「终端」，运行下面的命令，按弹窗提示完成安装。</p>
     <div class="command-block"><pre><code>xcode-select --install</code></pre></div>
@@ -37,4 +43,4 @@ open "build/Codex 便利贴.app"</code></pre></div>
     </svg>
   </button>
   <span class="copy-status" role="status"></span>
-</template></details><p class="compat">已在 Apple Silicon、macOS 27.0.1 和桌面版 26.1120.50957 上验证。便利贴只读本机任务记录；Codex 更新后可能需要重新适配。等你进入「本机任务记录」也会在便利贴里。</p></div></section></main><footer><a class="brand" href="#top"><i aria-hidden="true"></i>任务便利贴</a><a href="#install">安装说明 ↳</a></footer><script src="demo.js"></script></body></html>
+</template></details><p class="compat">已在 Apple Silicon、macOS 27.0.1 和桌面版 26.1120.50957 上验证。便利贴只读本机任务记录，Codex 桌面 App 更新后可能需要重新适配。</p></div></section></main><footer><a class="brand" href="#top"><i aria-hidden="true"></i>任务便利贴</a><div class="footer-download"><a class="primary" href="https://github.com/yige-yige/codex-task-note/releases/latest/download/CodexTaskNote-macOS.dmg">下载 Mac 版</a><p class="download-compat">Apple Silicon（M 系列） · 需要本机 Codex 桌面 App<br>实测 macOS 27.0.1，最低构建目标为 macOS 14。</p></div></footer><script src="demo.js"></script></body></html>
