@@ -36,22 +36,22 @@
 <article class="story"><img src="media/programming-bro.svg" width="156" height="156" loading="lazy" alt=""><div class="story-title"><span>做开发</span><h3>摸鱼与工作，无痛衔接</h3></div><p>五个对话一起跑，让便利贴帮你盯进度<br>点击便利贴上的那一行，即可回到相应对话</p><div class="example"><div class="task-row"><strong>排查导出报错</strong><span class="status review">等我审阅</span><time>02:19</time></div></div></article></section>
 <section id="install" aria-labelledby="install-heading">
   <div class="install-top"><div><h2 class="section-title" id="install-heading">把便利贴放进你的<br>Mac 菜单栏</h2><a class="download" href="https://github.com/yige-yige/codex-task-note/releases/latest/download/CodexTaskNote-macOS.dmg"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 Mac 版</a><p class="requirements">Apple Silicon · macOS 14+ · 需本机 Codex 桌面 App</p></div>
-  <div><ol class="steps"><li>打开下载的 DMG。</li><li>将「任务便利贴」拖入「应用程序」。</li><li>打开 Codex 桌面 App，启动便利贴，点击菜单栏里的「N 项待处理」。</li></ol>
-  <p class="security">实测 Apple M2、macOS 27.0.1、Codex 26.1120.50957。此版本使用临时签名，未经 Apple 公证。若首次启动被拦截，确认来源可信后，可在「系统设置 → 隐私与安全性」中为本应用选择「仍要打开」。<a href="https://support.apple.com/zh-cn/102445">Apple 操作说明 ↗</a></p></div></div>
-  <details><summary>从源码安装</summary><p>仅源码安装需要 Apple 命令行工具。未安装的用户请先完成第 1 步，已安装的用户直接从第 2 步开始。</p><ol class="install-steps">
+  <div><ol class="steps"><li>打开下载的 DMG</li><li>将「任务便利贴」拖入「应用程序」</li><li>打开 Codex 桌面 App，启动便利贴，点击菜单栏里的「N 项待处理」</li></ol>
+  <p class="security">实测 Apple M2、macOS 27.0.1、Codex 26.1120.50957<br>此版本使用临时签名，未经 Apple 公证<br>若首次启动被拦截，确认来源可信后，可在「系统设置 → 隐私与安全性」中为本应用选择「仍要打开」<a href="https://support.apple.com/zh-cn/102445">Apple 操作说明 ↗</a></p></div></div>
+  <details><summary>从源码安装</summary><p>未安装 Apple 命令行工具的用户请先完成第 1 步，已安装的用户直接从第 2 步开始</p><ol class="install-steps">
   <li><strong>安装 Apple 命令行工具</strong>
-    <p>打开 Mac 上的「终端」，运行下面的命令，按弹窗提示完成安装。</p>
+    <p>打开 Mac 上的「终端」，运行下面的命令，按弹窗提示完成安装</p>
     <div class="command-block"><pre><code>xcode-select --install</code></pre></div>
   </li>
   <li><strong>安装并启动任务便利贴</strong>
-    <p>打开 Codex 桌面 App。将下面四行命令一起复制到终端，按回车执行。</p>
+    <p>打开 Codex 桌面 App，将下面四行命令一起复制到终端，按回车执行</p>
     <div class="command-block"><pre><code>git clone https://github.com/yige-yige/codex-task-note.git
 cd codex-task-note
 ./build.sh
 open "build/Codex 便利贴.app"</code></pre></div>
   </li>
   <li><strong>展开便利贴</strong>
-    <p>在 Mac 菜单栏点击「N 项待处理」。点便利贴上的图钉，即可将它固定在屏幕角落。</p>
+    <p>在 Mac 菜单栏点击「N 项待处理」<br>点便利贴上的图钉，即可将它固定在屏幕角落</p>
   </li>
 </ol>
 <template id="copy-control">
