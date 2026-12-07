@@ -43,3 +43,5 @@ build/review-check
 在 Apple Silicon Mac 上安装 Apple 命令行工具后，运行 `./package-dmg.sh`。脚本从源码重新构建，生成含应用和「应用程序」快捷方式的 `build/CodexTaskNote-macOS.dmg`，校验镜像并输出 SHA-256。版本号和构建号取自 `Info.plist`。
 
 默认使用临时签名。具备 Apple 发布凭据的维护者可设置 `DEVELOPER_ID_APPLICATION` 为 Developer ID Application 签名身份，设置 `NOTARY_PROFILE` 为 notarytool 钥匙串配置名，再运行同一脚本完成签名、公证和票据装订。
+
+产品页的三幅人物插图采用 Storyset 的 Bro 系列，按 Storyset 的素材许可使用。原图为 [Research paper](https://storyset.com/illustration/research-paper/bro)、[User research](https://storyset.com/illustration/user-research/bro) 和 [Programming](https://storyset.com/illustration/programming/bro)。
