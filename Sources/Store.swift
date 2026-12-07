@@ -50,7 +50,8 @@ final class Store: ObservableObject {
 
     private var saved: Saved?
     private var fetching = false
-    private var lastSuccess: TimeInterval = 0
+    @Published private(set) var lastSync: Date?
+    @Published private(set) var desktopClosed = false
     private var generation = 0
     private var snapshot = [Entry]()
 
@@ -86,38 +87,46 @@ final class Store: ObservableObject {
         updated?()
     }
 
-    func invalidate() {
-        generation += 1
+    func markReadFailed() {
         if available { available = false }
-        if !rows.isEmpty { rows = [] }
         updated?()
     }
 
+    func desktopDidClose() {
+        generation += 1
+        snapshot = []
+        rows = []
+        lastSync = nil
+        desktopClosed = true
+        markReadFailed()
+    }
+
     func refresh() {
+        guard let app = NSRunningApplication.runningApplications(withBundleIdentifier: "com.openai.codex")
+            .first(where: { !$0.isTerminated }) else {
+            if !desktopClosed { desktopDidClose() }
+            return
+        }
+        if desktopClosed { desktopClosed = false }
+        guard !fetching else { return }
+        let launchedAt = app.launchDate
         do {
             let state = try load()
-            guard let bundle = NSRunningApplication.runningApplications(withBundleIdentifier: "com.openai.codex")
-                .first(where: { !$0.isTerminated })?.bundleURL else { invalidate(); return }
-            if fetching {
-                if ProcessInfo.processInfo.systemUptime - lastSuccess > 4 && available { invalidate() }
-                return
-            }
             fetching = true
             let version = generation
             queue.async {
-                let result = Result { try self.source.read(since: state.since, bundle: bundle) }
+                let result = Result { try self.source.read(since: state.since, launchedAt: launchedAt) }
                 DispatchQueue.main.async {
                     self.fetching = false
                     guard version == self.generation else { return }
                     switch result {
                     case .success(let latest):
-                        do { try self.accept(latest) } catch { self.invalidate(); return }
-                        self.lastSuccess = ProcessInfo.processInfo.systemUptime
-                    case .failure: self.invalidate()
+                        do { try self.accept(latest) } catch { self.markReadFailed(); return }
+                    case .failure: self.markReadFailed()
                     }
                 }
             }
-        } catch { invalidate() }
+        } catch { markReadFailed() }
     }
 
     func accept(_ latest: [Entry]) throws {
@@ -130,6 +139,7 @@ final class Store: ObservableObject {
             }
         }
         if changed { try save(state) }
+        lastSync = Date()
         snapshot = latest
         publish()
     }
@@ -146,7 +156,7 @@ final class Store: ObservableObject {
             state.nextStep.removeValue(forKey: row.id)
             state.reviewed[row.id] = row.turn
         }
-        do { try save(state); publish() } catch { invalidate() }
+        do { try save(state); publish() } catch { markReadFailed() }
     }
 
     func open(_ row: Entry) {

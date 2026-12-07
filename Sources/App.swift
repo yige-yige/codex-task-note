@@ -22,7 +22,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.button?.target = self
         item.button?.action = #selector(togglePanel)
-        item.button?.title = "同步暂停"
+        item.button?.title = "读取任务中"
         panel.title = "任务便利贴"
         panel.isOpaque = false
         panel.backgroundColor = .clear
@@ -52,7 +52,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func render() {
-        let title = store.available ? "\(store.pendingCount) 项待处理" : "同步暂停"
+        let title = store.desktopClosed ? "Codex 已退出" : store.lastSync == nil ? "读取任务中" : "\(store.pendingCount) 项待处理" + (store.available ? "" : " · 上次同步")
         if item.button?.title != title { item.button?.title = title }
         if panel.isVisible { sizeAndClamp() }
     }
@@ -131,7 +131,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
     }
     @objc private func screensChanged() { if panel.isVisible { sizeAndClamp() } }
-    @objc private func waking() { store.invalidate(); store.refresh() }
+    @objc private func waking() { store.refresh() }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         show(pinned: store.pinned)

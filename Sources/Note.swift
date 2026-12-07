@@ -71,6 +71,10 @@ struct Note: View {
             HStack(spacing: 8) {
                 Text("任务便利贴").font(.system(size: 14, weight: .semibold))
                     .allowsHitTesting(false)
+                if !store.available, let lastSync = store.lastSync {
+                    Text("上次同步 " + lastSync.formatted(date: .omitted, time: .standard))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
                 if store.pinned {
                     DragArea().frame(maxWidth: .infinity, maxHeight: .infinity).accessibilityHidden(true)
                 } else { Spacer() }
@@ -86,15 +90,15 @@ struct Note: View {
             }.padding(.horizontal, 14).frame(height: 42)
 
             Divider().padding(.horizontal, 12)
-            if !store.available || store.rows.isEmpty {
-                Text(store.available ? "没有待处理或进行中的任务" : "同步暂停，正在重新连接 Codex…")
+            if store.rows.isEmpty {
+                Text(store.desktopClosed ? "Codex 已退出" : store.lastSync != nil ? "没有待处理或进行中的任务" : "正在读取任务记录…")
                     .font(.system(size: 13)).foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 TimelineView(.periodic(from: .now, by: 1)) { tick in
                     ScrollView {
                         VStack(spacing: 0) {
-                            taskRows(store.reviews, at: tick.date)
+                            taskRows(store.reviews, at: store.available ? tick.date : (store.lastSync ?? tick.date))
                             if !store.nextSteps.isEmpty {
                                 Button(action: store.toggleNextStepGroup) {
                                     HStack(spacing: 7) {
@@ -106,9 +110,9 @@ struct Note: View {
                                         .padding(.horizontal, 14).frame(height: 36).contentShape(Rectangle())
                                 }.buttonStyle(.plain)
                                     .accessibilityValue(store.nextStepExpanded ? "已展开" : "已折叠")
-                                if store.nextStepExpanded { taskRows(store.nextSteps, at: tick.date) }
+                                if store.nextStepExpanded { taskRows(store.nextSteps, at: store.available ? tick.date : (store.lastSync ?? tick.date)) }
                             }
-                            taskRows(store.running, at: tick.date)
+                            taskRows(store.running, at: store.available ? tick.date : (store.lastSync ?? tick.date))
                         }.padding(.vertical, 4)
                     }
                 }

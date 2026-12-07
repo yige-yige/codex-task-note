@@ -1,6 +1,5 @@
 import Foundation
 import SQLite3
-import Darwin
 
 enum SyncError: Error { case unavailable }
 
@@ -34,76 +33,12 @@ final class DesktopSource {
     init(home: URL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".codex")) {
         self.home = home
     }
-    private var observedActive = Set<String>()
     private let formatter: ISO8601DateFormatter = {
         let value = ISO8601DateFormatter()
         value.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         return value
     }()
     private var startCache = [String: TimeInterval]()
-
-    private var descriptors = [Int32: [String: Int32]]()
-    private var serverIDs = Set<Int32>()
-    private var nextDiscovery: TimeInterval = 0
-
-    // Check the exact device/inode even on cache hits: the server may reuse an fd.
-    private func holds(_ pid: Int32, _ file: URL) -> Bool {
-        var node = stat()
-        guard stat(file.path, &node) == 0 else { return false }
-        func matches(_ fd: Int32) -> Bool {
-            var info = vnode_fdinfo()
-            let size = Int32(MemoryLayout.size(ofValue: info))
-            return proc_pidfdinfo(pid, fd, PROC_PIDFDVNODEINFO, &info, size) == size
-                && info.pvi.vi_stat.vst_ino == node.st_ino
-                && info.pvi.vi_stat.vst_dev == UInt32(bitPattern: node.st_dev)
-        }
-        if let fd = descriptors[pid]?[file.path], matches(fd) { return true }
-        let stride = MemoryLayout<proc_fdinfo>.stride
-        let bytes = proc_pidinfo(pid, PROC_PIDLISTFDS, 0, nil, 0)
-        guard bytes > 0 else { return false }
-        var fds = [proc_fdinfo](repeating: proc_fdinfo(), count: Int(bytes)/stride + 32)
-        let capacity = Int32(fds.count * stride)
-        let used = proc_pidinfo(pid, PROC_PIDLISTFDS, 0, &fds, capacity)
-        for entry in fds.prefix(max(0, Int(used)/stride)) where entry.proc_fdtype == PROX_FDTYPE_VNODE {
-            if matches(entry.proc_fd) {
-                descriptors[pid, default: [:]][file.path] = entry.proc_fd
-                return true
-            }
-        }
-        return false
-    }
-
-    private func servers(for file: URL, bundle: URL) throws -> [Int32: TimeInterval] {
-        let now = ProcessInfo.processInfo.systemUptime
-        if now >= nextDiscovery {
-            let count = Int(proc_listallpids(nil, 0))
-            guard count > 0 else { throw SyncError.unavailable }
-            var pids = [Int32](repeating: 0, count: count + 128)
-            let used = proc_listallpids(&pids, Int32(pids.count * MemoryLayout<Int32>.size))
-            var path = [CChar](repeating: 0, count: 4096)
-            serverIDs = Set(pids.prefix(max(0, Int(used))).filter { pid in
-                guard proc_pidpath(pid, &path, UInt32(path.count)) > 0 else { return false }
-                let value = String(cString: path)
-                return value.hasPrefix(bundle.path + "/Contents/") && value.hasSuffix("/MacOS/codex")
-                    && holds(pid, file)
-            })
-            descriptors = descriptors.filter { serverIDs.contains($0.key) }
-            nextDiscovery = now + (serverIDs.isEmpty ? 3 : 30)
-        }
-        var result = [Int32: TimeInterval]()
-        for pid in serverIDs where holds(pid, file) {
-            var info = proc_bsdinfo()
-            let size = Int32(MemoryLayout.size(ofValue: info))
-            if proc_pidinfo(pid, PROC_PIDTBSDINFO, 0, &info, size) == size {
-                result[pid] = Double(info.pbi_start_tvsec) + Double(info.pbi_start_tvusec) / 1e6
-            }
-        }
-        if result.isEmpty {
-            if !serverIDs.isEmpty { nextDiscovery = 0 }
-            throw SyncError.unavailable
-        }
-        return result
-    }
 
     private func preciseStart(turn: String, file: String, offset: Int64, seconds: Double) -> Double {
         if let cached = startCache[turn] { return cached }
@@ -121,11 +56,9 @@ final class DesktopSource {
         return date.timeIntervalSince1970
     }
 
-    func read(since: Double, bundle: URL) throws -> [Entry] {
+    func read(since: Double, launchedAt: Date?) throws -> [Entry] {
         let history = home.appendingPathComponent("thread_history_1.sqlite")
         let stateFile = home.appendingPathComponent("state_5.sqlite")
-        let writers = try servers(for: history, bundle: bundle).filter { holds($0.key, stateFile) }
-        guard !writers.isEmpty else { throw SyncError.unavailable }
         var db: OpaquePointer?
         let rc = sqlite3_open_v2(stateFile.path, &db,
                                  SQLITE_OPEN_READONLY | SQLITE_OPEN_URI, nil)
@@ -172,20 +105,13 @@ final class DesktopSource {
                 guard let duration, duration >= 0 else { throw SyncError.unavailable }
                 if end <= since && start + duration < since { continue }
             case "inProgress":
-                // InProgress may survive a crash. A prior server's abandoned turn cannot still be executing.
-                let candidates = writers.filter { $0.value <= start + 1 }
-                if candidates.isEmpty { continue }
-                let lock = home.appendingPathComponent("thread-writer-locks/\(id).lock")
-                if !candidates.keys.contains(where: { holds($0, lock) }) {
-                    if start >= since || observedActive.contains(turn) { throw SyncError.unavailable }
-                    continue
-                }
+                // Ignore unfinished records left behind by an earlier desktop session.
+                if let launchedAt, start + 1 < launchedAt.timeIntervalSince1970 { continue }
             default: throw SyncError.unavailable
             }
             let title = string(1).split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
             entries.append(Entry(id: id, turn: turn, title: String(title.prefix(80)), start: start, duration: duration))
         }
-        observedActive = Set(entries.filter { !$0.isComplete }.map(\.turn))
         return entries.sorted {
             if $0.isComplete != $1.isComplete { return $0.isComplete }
             if $0.changed != $1.changed { return $0.changed > $1.changed }
