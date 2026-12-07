@@ -70,7 +70,50 @@
   .hero > * { min-width: 0; }
 }
 
-.download-compat { font-size: 13px; line-height: 1.55; color: #556052; margin: 10px 0 0; }
+.download-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.requirements-card {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 2;
+  width: min(290px, 88vw);
+  padding: 12px 15px;
+  border: 1px solid #d4dbcf;
+  border-radius: 11px;
+  background: #fffef9;
+  box-shadow: 0 6px 22px #20312924;
+  color: #475548;
+  font: 400 13px/1.65 -apple-system, "PingFang SC", sans-serif;
+  text-align: left;
+}
+.requirements-card strong { display: block; margin-bottom: 2px; color: #283b30; }
+.requirements-card::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 9px;
+}
+.footer-download .requirements-card { left: auto; right: 0; }
+.requirements-toggle {
+  display: none;
+  width: 40px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #526752;
+  font: 19px/1 sans-serif;
+  cursor: pointer;
+}
+@media (any-pointer: coarse) { .requirements-toggle { display: inline-block; } }
+@media (max-width: 520px) { .footer-download .requirements-card { left: 0; right: auto; } }
+.hero .install-help { display: inline-block; margin-top: 12px; }
 .install-help { font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .footer-download { text-align: right; }
 .footer-download .primary { display: inline-block; }

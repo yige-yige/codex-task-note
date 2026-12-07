@@ -1,6 +1,13 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf9f5"><title>任务便利贴 · Mac 的 Codex 窗口管理工具</title><meta name="description" content="同时跑几个 Codex 任务，却不想一直盯着进度。开在 Mac 菜单栏的 Codex 菜单管理工具，菜单栏汇总待处理数量，便利贴展示下一步和用时。"><link rel="stylesheet" href="style.css"></head><body>
 <header><a class="brand" href="#top"><i aria-hidden="true"></i>任务便利贴</a><nav><a href="#uses">使用场景</a><a href="#install">安装</a><a href="https://github.com/yige-yige/codex-task-note">GitHub ↗</a></nav></header>
-<main id="top"><section class="hero"><div><p class="platform">macOS 菜单栏工具 <span> / </span> Codex</p><h1>同时跑几个<br>Codex 任务，<br><em>也能心里有数。</em></h1><p class="lead">任务分散在几个窗口里，怎么顾得上？打开菜单栏，任务状态和用时一目了然。便利贴放在角落，一眼知道该切到哪个任务窗口，或留到下一轮继续。</p><div class="actions"><a class="primary" href="https://github.com/yige-yige/codex-task-note/releases/latest/download/CodexTaskNote-macOS.dmg">下载 Mac 版</a><a class="secondary" href="https://github.com/yige-yige/codex-task-note">在 GitHub 查看源码</a></div><p class="download-compat">Apple Silicon（M 系列） · 需要本机 Codex 桌面 App<br>实测 macOS 27.0.1，最低构建目标为 macOS 14。</p><a class="install-help" href="#install">首次打开与安装说明</a></div><figure>
+<main id="top"><section class="hero"><div><p class="platform">macOS 菜单栏工具 <span> / </span> Codex</p><h1>同时跑几个<br>Codex 任务，<br><em>也能心里有数。</em></h1><p class="lead">任务分散在几个窗口里，怎么顾得上？打开菜单栏，任务状态和用时一目了然。便利贴放在角落，一眼知道该切到哪个任务窗口，或留到下一轮继续。</p><div class="actions"><span class="download-control">
+  <a class="primary" aria-describedby="requirements-hero" href="https://github.com/yige-yige/codex-task-note/releases/latest/download/CodexTaskNote-macOS.dmg">下载 Mac 版</a>
+  <button type="button" class="requirements-toggle" aria-label="系统要求" aria-controls="requirements-hero" aria-expanded="false">ⓘ</button>
+  <span class="requirements-card" id="requirements-hero" role="tooltip" hidden>
+    <strong>Apple Silicon（M 系列）</strong>
+    需要本机 Codex 桌面 App<br>实测 macOS 27.0.1，最低构建目标为 macOS 14。
+  </span>
+</span><a class="secondary" href="https://github.com/yige-yige/codex-task-note">在 GitHub 查看源码</a></div><a class="install-help" href="#install">首次打开与安装说明</a></div><figure>
   <div class="screen" role="img" aria-label="Codex 对话窗口前，菜单栏显示 1 项待处理。右侧便利贴显示竞品定价对照等我审阅，文献方法对照本轮进行中。">
     <div class="menu-strip" aria-hidden="true"><strong>Codex</strong><span>1 项待处理</span></div>
     <img class="client-window" src="media/codex-window.webp" width="1151" height="785" alt="">
@@ -43,4 +50,11 @@ open "build/Codex 便利贴.app"</code></pre></div>
     </svg>
   </button>
   <span class="copy-status" role="status"></span>
-</template></details><p class="compat">已在 Apple Silicon、macOS 27.0.1 和桌面版 26.1120.50957 上验证。便利贴只读本机任务记录，Codex 桌面 App 更新后可能需要重新适配。</p></div></section></main><footer><a class="brand" href="#top"><i aria-hidden="true"></i>任务便利贴</a><div class="footer-download"><a class="primary" href="https://github.com/yige-yige/codex-task-note/releases/latest/download/CodexTaskNote-macOS.dmg">下载 Mac 版</a><p class="download-compat">Apple Silicon（M 系列） · 需要本机 Codex 桌面 App<br>实测 macOS 27.0.1，最低构建目标为 macOS 14。</p></div></footer><script src="demo.js"></script></body></html>
+</template></details><p class="compat">已在 Apple Silicon、macOS 27.0.1 和桌面版 26.1120.50957 上验证。便利贴只读本机任务记录，Codex 桌面 App 更新后可能需要重新适配。</p></div></section></main><footer><a class="brand" href="#top"><i aria-hidden="true"></i>任务便利贴</a><div class="footer-download"><span class="download-control">
+  <a class="primary" aria-describedby="requirements-footer" href="https://github.com/yige-yige/codex-task-note/releases/latest/download/CodexTaskNote-macOS.dmg">下载 Mac 版</a>
+  <button type="button" class="requirements-toggle" aria-label="系统要求" aria-controls="requirements-footer" aria-expanded="false">ⓘ</button>
+  <span class="requirements-card" id="requirements-footer" role="tooltip" hidden>
+    <strong>Apple Silicon（M 系列）</strong>
+    需要本机 Codex 桌面 App<br>实测 macOS 27.0.1，最低构建目标为 macOS 14。
+  </span>
+</span></div></footer><script src="demo.js"></script></body></html>

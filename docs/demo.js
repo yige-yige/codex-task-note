@@ -39,3 +39,32 @@ for (const block of document.querySelectorAll('.command-block')) {
     clearStatus = setTimeout(() => { status.textContent = ''; }, 3000);
   });
 }
+
+for (const control of document.querySelectorAll('.download-control')) {
+  const link = control.querySelector('a');
+  const toggle = control.querySelector('button');
+  const card = control.querySelector('[role="tooltip"]');
+  function show(open) {
+    card.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  control.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') show(true);
+  });
+  control.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse' && !link.matches(':focus-visible')) show(false);
+  });
+  link.addEventListener('focus', () => {
+    if (link.matches(':focus-visible')) show(true);
+  });
+  control.addEventListener('focusout', event => {
+    if (!control.contains(event.relatedTarget)) show(false);
+  });
+  toggle.addEventListener('click', () => show(card.hidden));
+  document.addEventListener('pointerdown', event => {
+    if (!control.contains(event.target)) show(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') show(false);
+  });
+}
