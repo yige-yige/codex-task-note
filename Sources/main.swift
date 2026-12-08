@@ -1,6 +1,6 @@
 import AppKit
 
-let application = NSApplication.shared
+let application = NoteApplication.shared
 application.setActivationPolicy(.accessory)
 let delegate = App()
 application.delegate = delegate

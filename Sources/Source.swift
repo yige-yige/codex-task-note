@@ -3,7 +3,7 @@ import SQLite3
 
 enum SyncError: Error { case unavailable }
 
-struct Entry: Identifiable, Equatable {
+struct Entry: Identifiable, Equatable, Codable {
     let id: String
     let turn: String
     let title: String

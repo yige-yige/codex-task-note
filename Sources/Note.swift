@@ -71,9 +71,11 @@ struct Note: View {
             HStack(spacing: 8) {
                 Text("任务便利贴").font(.system(size: 14, weight: .semibold))
                     .allowsHitTesting(false)
-                if !store.available, let lastSync = store.lastSync {
-                    Text("上次同步 " + lastSync.formatted(date: .omitted, time: .standard))
-                        .font(.caption).foregroundStyle(.secondary)
+                if !store.available, store.lastSync != nil {
+                    TimelineView(.everyMinute) { clock in
+                        Text(store.syncLabel(at:clock.date) ?? "").font(.caption)
+                            .foregroundStyle(.secondary).monospacedDigit()
+                    }
                 }
                 if store.pinned {
                     DragArea().frame(maxWidth: .infinity, maxHeight: .infinity).accessibilityHidden(true)
@@ -84,6 +86,7 @@ struct Note: View {
                 }.buttonStyle(.plain).accessibilityLabel(store.pinned ? "取消固定并收起" : "固定便利贴")
                     .help(store.pinned ? "取消固定并收起" : "固定便利贴")
                 Menu {
+                    Button("AI摘要设置") { ResumeSettings.show(store) }
                     Button("退出便利贴") { NSApp.terminate(nil) }
                 } label: { Image(systemName: "ellipsis.circle") }
                     .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().help("更多操作")
@@ -91,14 +94,14 @@ struct Note: View {
 
             Divider().padding(.horizontal, 12)
             if store.rows.isEmpty {
-                Text(store.desktopClosed ? "Codex 已退出" : store.lastSync != nil ? "没有待处理或进行中的任务" : "正在读取任务记录…")
+                Text(store.lastSync == nil ? "正在连接 Codex…" : "没有待处理或进行中的任务")
                     .font(.system(size: 13)).foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 TimelineView(.periodic(from: .now, by: 1)) { tick in
                     ScrollView {
                         VStack(spacing: 0) {
-                            taskRows(store.reviews, at: store.available ? tick.date : (store.lastSync ?? tick.date))
+                            taskRows(store.reviews, at: tick.date)
                             if !store.nextSteps.isEmpty {
                                 Button(action: store.toggleNextStepGroup) {
                                     HStack(spacing: 7) {
@@ -110,13 +113,15 @@ struct Note: View {
                                         .padding(.horizontal, 14).frame(height: 36).contentShape(Rectangle())
                                 }.buttonStyle(.plain)
                                     .accessibilityValue(store.nextStepExpanded ? "已展开" : "已折叠")
-                                if store.nextStepExpanded { taskRows(store.nextSteps, at: store.available ? tick.date : (store.lastSync ?? tick.date)) }
+                                if store.nextStepExpanded { taskRows(store.nextSteps, at: tick.date) }
                             }
-                            taskRows(store.running, at: store.available ? tick.date : (store.lastSync ?? tick.date))
+                            taskRows(store.running, at: tick.date)
                         }.padding(.vertical, 4)
                     }
                 }
             }
+            CloudStatus(resume:store.resume)
+            ResumeFooter(store: store, resume: store.resume)
         }
         .foregroundStyle(.primary)
         .background(scheme == .dark ? Color(red: 0.19, green: 0.18, blue: 0.16) : Color(red: 1, green: 0.982, blue: 0.89))
@@ -126,7 +131,7 @@ struct Note: View {
     }
     private func taskRows(_ entries: [Entry], at date: Date) -> some View {
         ForEach(entries) { row in
-            TaskRow(row: row, now: date, store: store).id(row.turn + row.statusLabel)
+            TaskRow(row: row, now: store.displayTime(date), store: store).disabled(!store.available).id(row.turn + row.statusLabel)
         }
     }
 

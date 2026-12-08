@@ -22,7 +22,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.button?.target = self
         item.button?.action = #selector(togglePanel)
-        item.button?.title = "读取任务中"
+        item.button?.title = store.menuText
         panel.title = "任务便利贴"
         panel.isOpaque = false
         panel.backgroundColor = .clear
@@ -35,6 +35,12 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         panel.delegate = self
         panel.escape = { [weak self] in self?.closePanel() }
         panel.contentView = NSHostingView(rootView: Note(store: store, pin: { [weak self] in self?.togglePin() }))
+        store.resume.changed = { [weak self] in self?.render() }
+        store.resume.didSaveSettings = { [weak self] in
+            guard let self else { return }
+            if !self.panel.isVisible { self.show(pinned:self.store.pinned) }
+            self.store.refreshResume()
+        }
         store.updated = { [weak self] in self?.render() }
         let center = NSWorkspace.shared.notificationCenter
         center.addObserver(self, selector: #selector(activeChanged), name: NSWorkspace.didActivateApplicationNotification, object: nil)
@@ -52,7 +58,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func render() {
-        let title = store.desktopClosed ? "Codex 已退出" : store.lastSync == nil ? "读取任务中" : "\(store.pendingCount) 项待处理" + (store.available ? "" : " · 上次同步")
+        let title = store.menuText
         if item.button?.title != title { item.button?.title = title }
         if panel.isVisible { sizeAndClamp() }
     }
@@ -67,7 +73,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let rect = screen.visibleFrame.insetBy(dx: 6, dy: 6)
         let top = topLeft ?? NSPoint(x: panel.frame.minX, y: panel.frame.maxY)
         let width = min(420, rect.width)
-        let height = min(rect.height, CGFloat(53 + max(1, min(9, store.visibleRowCount)) * 36))
+        let height = min(rect.height, CGFloat(53 + max(1, min(9, store.visibleRowCount)) * 36 + store.resume.footerHeight))
         let x = min(max(top.x, rect.minX), rect.maxX - width)
         let y = min(max(top.y, rect.minY + height), rect.maxY) - height
         let frame = NSRect(x: x, y: y, width: width, height: height)
@@ -79,6 +85,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func show(pinned: Bool) {
+        store.resume.opened()
         var screen = screenAtPointer()
         let bounds = screen.visibleFrame
         var point = NSPoint(x: bounds.maxX - 434, y: bounds.maxY - 10)
@@ -113,6 +120,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
             store.pinned = false
             UserDefaults.standard.set(false, forKey: "pinned")
         }
+        store.resume.closed()
         panel.orderOut(nil)
     }
     private func rememberPosition() {
@@ -123,7 +131,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if store.pinned && !movingProgrammatically { rememberPosition() }
     }
     private func hideIfTemporary() {
-        if !store.pinned && panel.isVisible { panel.orderOut(nil) }
+        if !store.pinned && panel.isVisible { store.resume.closed(); panel.orderOut(nil) }
     }
     @objc private func activeChanged(_ notification: Notification) {
         if (notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.processIdentifier != getpid() {

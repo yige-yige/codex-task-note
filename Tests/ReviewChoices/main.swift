@@ -69,9 +69,10 @@ precondition(store.rows == [oldA] && store.nextSteps.isEmpty)
 print("Passed A/B count sequence 2 → 2 → 1 → 0 → 1, stale clicks, group dismissal, restart and 1.0 migration.")
 
 let lastSync = store.lastSync
-store.markReadFailed()
+store.invalidate()
 precondition(!store.available && store.rows == [oldA] && store.lastSync == lastSync)
 try store.accept([])
 precondition(store.available && store.rows.isEmpty)
-store.desktopDidClose()
-precondition(store.desktopClosed && !store.available && store.lastSync == nil)
+let emptyTime = store.lastSync
+store.invalidate()
+precondition(!store.available && store.lastSync == emptyTime && store.rows.isEmpty)
