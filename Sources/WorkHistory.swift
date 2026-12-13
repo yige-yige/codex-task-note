@@ -4,6 +4,11 @@ import SQLite3
 struct WorkTopic: Codable, Equatable {
     let chat, title: String
     var result: String
+
+    // Apply the same cleanup to stored reviews and newly generated results.
+    var displayResult: String {
+        Evidence.cleanProse(result).trimmingCharacters(in: CharacterSet(charactersIn: " 。\n"))
+    }
 }
 
 struct WorkReview: Codable, Equatable {
@@ -11,12 +16,22 @@ struct WorkReview: Codable, Equatable {
     var topics: [WorkTopic]
     var read = false
     var summary: String {
-        let facts = topics.prefix(2).map { topic in
-            let fact=topic.result.trimmingCharacters(in:CharacterSet(charactersIn:"。"))
-            return fact.hasPrefix("这轮") ? topic.title+"："+fact : fact
+        // Keep complete assertions together, including any qualifications.
+        var twoLineFact: String?
+        for topic in topics {
+            let result = topic.displayResult
+            guard !result.isEmpty else { continue }
+            let fact = result.hasPrefix("这轮") ? topic.title + "：" + result : result
+            let sentence = fact + (fact.hasSuffix("！") || fact.hasSuffix(".") ? "" : "。")
+            if sentence.count <= 28 { return sentence }
+            if sentence.count <= 36, twoLineFact == nil { twoLineFact = sentence }
         }
-        let combined=facts.joined(separator:"。")
-        return (combined.count<=32 ? combined : facts.first ?? "")+"。"
+        if let twoLineFact { return twoLineFact }
+        if let title = topics.first?.title, !title.isEmpty, title.count <= 16 {
+            if topics.count == 1 { return "展开查看「\(title)」的结果" }
+            return "「\(title)」等 \(topics.count) 项工作有新结果"
+        }
+        return "展开查看 \(topics.count) 项工作的结果"
     }
 
     func period(now: Date) -> String {

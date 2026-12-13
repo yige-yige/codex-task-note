@@ -199,6 +199,11 @@ final class Store: ObservableObject {
         openChat(row.id)
     }
 
+    func openTopic(_ topic: WorkTopic) {
+        guard available, resume.review?.topics.contains(topic) == true else { return }
+        openChat(topic.chat)
+    }
+
     private func openChat(_ chat:String) {
         guard UUID(uuidString:chat) != nil,
               let url = URL(string: "codex://threads/\(chat)"),

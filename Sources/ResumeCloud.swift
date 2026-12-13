@@ -158,9 +158,9 @@ enum CloudMode: String {
     case local, trial, personal
     var label:String {
         switch self {
-        case .local: return "仅使用本地摘要"
-        case .trial: return "使用试用额度"
-        case .personal: return "使用自己的 API Key"
+        case .local: return "仅本机"
+        case .trial: return "云端试用"
+        case .personal: return "个人 Key"
         }
     }
 }
@@ -171,12 +171,12 @@ struct CloudIssue: LocalizedError {
     var errorDescription: String? { message }
 }
 
-struct TrialAccess: Decodable {
+struct TrialAccess: Codable, Equatable {
     let endpoint: URL
     let identity: String
     private static let location = FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0]
         .appendingPathComponent("CodexNote/TrialAccess.json")
-    private static func decode(_ url:URL) throws -> Self {
+    static func decode(_ url:URL) throws -> Self {
         let bytes=try Data(contentsOf:url)
         guard bytes.count<=4096 else { throw CloudIssue("邀请文件过大") }
         let access=try JSONDecoder().decode(Self.self,from:bytes)
@@ -196,12 +196,10 @@ struct TrialAccess: Decodable {
         }
         return nil
     }
-    static func install(from url:URL) throws {
-        let access=try decode(url)
-        try FileManager.default.createDirectory(at:location.deletingLastPathComponent(),withIntermediateDirectories:true)
-        try JSONSerialization.data(withJSONObject:["endpoint":access.endpoint.absoluteString,"identity":access.identity])
-            .write(to:location,options:.atomic)
-        try FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:location.path)
+    func install() throws {
+        try FileManager.default.createDirectory(at:Self.location.deletingLastPathComponent(),withIntermediateDirectories:true)
+        try JSONEncoder().encode(self).write(to:Self.location,options:.atomic)
+        try FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:Self.location.path)
     }
 
     func summarize(turn:String, evidence:Evidence) async throws -> CitedSummary {

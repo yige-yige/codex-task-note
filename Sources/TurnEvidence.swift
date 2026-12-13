@@ -90,6 +90,14 @@ struct Evidence {
         }
         return out
     }
+    static func cleanProse(_ text: String) -> String {
+        text.replacingOccurrences(of: #"(?m)^\s*(?:#{1,6}\s+)?(?:[0-9]{1,3}[.、)]\s+|[-+*]\s+)?"#,
+                                  with: "", options: .regularExpression)
+            .replacingOccurrences(of: "**", with: "")
+            .replacingOccurrences(of: "__", with: "")
+            .split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+    }
+
     init?(request: String, final: String) {
         self.request = Self.units(request).first ?? ""
         // A fenced plaintext brief is itself a deliverable. Describe its subject and
@@ -116,12 +124,14 @@ struct Evidence {
         var fenced = false
         for line in final.components(separatedBy:.newlines) {
             let clean = line.trimmingCharacters(in:.whitespaces)
-            if clean.hasPrefix("```") { fenced.toggle(); continue }
+            if clean.hasPrefix("```") || clean.hasPrefix("~~~") { fenced.toggle(); continue }
             guard !fenced, !line.hasPrefix("    "), !line.hasPrefix("\t"), !clean.hasPrefix(">"), !clean.hasPrefix("|") else { continue }
+            // Section titles and table fragments are topics, not outcomes.
+            guard clean.range(of: #"^#{1,6}\s|[|｜]"#, options: .regularExpression) == nil else { continue }
             // Strip citation links entirely before filtering individual sentences.
             let prose = clean.replacingOccurrences(of:#"\[[^\]]*\]\(https?://[^)]*\)"#,with:"",options:.regularExpression)
                 .replacingOccurrences(of:"**",with:"")
-            for original in Self.units(prose) {
+            for original in Self.units(Self.cleanProse(prose)) {
                 let hypothetical = #"(拟稿|台词|话术|转述|假设|例如|比如|可以说|据说|如果|预计|可能|是否|会带|下一步我|我将|计划|拟于|将会|打算|草稿|发言|[？?])"#
                 if Self.interpretation(original) != nil { candidates.append(original); continue }
                 guard original.range(of:hypothetical,options:.regularExpression) == nil,

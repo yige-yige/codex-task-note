@@ -75,20 +75,43 @@ try store.accept([row])
 wait("面板关闭也生成"){resume.review?.topics.count==3}
 precondition(calls==3 && resume.review?.read==false && store.pendingCount==1)
 let screenshots=CommandLine.arguments.dropFirst().first
-func frame(_ name:String) throws {
+func frame(_ name:String, width: CGFloat = 420, height: CGFloat? = nil) throws {
     guard let screenshots else {return}
     let dir=URL(fileURLWithPath:screenshots)
     try fm.createDirectory(at:dir,withIntermediateDirectories:true)
     let host=NSHostingView(rootView:Note(store:store,pin:{}).preferredColorScheme(.light))
-    let window=NSWindow(contentRect:NSRect(x:0,y:0,width:420,height:89+resume.footerHeight),styleMask:.borderless,backing:.buffered,defer:false)
+    host.sizingOptions = []
+    let size = NSSize(width: width, height: height ?? CGFloat(89 + resume.footerHeight(compact: width < Note.compactWidth)))
+    let window = StickyPanel(contentRect: NSRect(origin: .zero, size: size),
+                             styleMask: [.borderless, .nonactivatingPanel, .resizable], backing: .buffered, defer: false)
     window.contentView=host
     host.layoutSubtreeIfNeeded();window.displayIfNeeded()
+    precondition(host.bounds.size == size)
     let rep=host.bitmapImageRepForCachingDisplay(in:host.bounds)!
     host.cacheDisplay(in:host.bounds,to:rep)
     try rep.representation(using:.png,properties:[:])!.write(to:dir.appendingPathComponent(name+".png"))
 }
+precondition(resume.review?.summary == "DMG 已发布，M2 首次打开时被系统拦截。")
+let markdown = "## 3. 百度地图商业化产品 | 广告变现产品，收获取决于是否通过审核"
+precondition(Evidence(request: "", final: markdown) == nil)
+let prose = Evidence(request: "", final: markdown + "\n1. **产品页已上线**。")
+precondition(prose?.localSummary == "产品页已上线")
+var longReview = resume.review!
+longReview.topics = [WorkTopic(chat: a, title: "安装测试", result: "## 3. 已完成安装包的构建和下载测试，但在尚未安装过本应用的设备上首次打开仍被拦截")]
+precondition(longReview.summary.count <= 32 && !longReview.summary.contains("已完成"))
+precondition(longReview.topics[0].displayResult.hasPrefix("已完成"))
+precondition(longReview.topics[0].displayResult.hasSuffix("仍被拦截"))
+if screenshots != nil {
+    let more = [Entry(id:b, turn:"long", title:"排查 Anti-gravity 客户端连接问题",start:row.start, duration:10),
+                Entry(id:c, turn:"running", title:"核对产品摘要显示逻辑", start:row.start, duration:nil)]
+    try store.accept([row] + more)
+    try frame("04-窄窗口", width: 300, height: 294)
+    try frame("05-宽窗口", width: 510, height: 225)
+    try store.accept([row])
+}
 resume.opened(); try frame("01-未读")
 resume.toggle();try frame("02-已读展开")
+try frame("06-最小展开", width: 300, height: 190)
 resume.toggle();try frame("03-已读收起")
 precondition(resume.review?.read==true && !resume.expanded)
 for i in 0..<10 {

@@ -28,10 +28,10 @@ final class Resume: ObservableObject {
     var changed: (() -> Void)?
     var didSaveSettings: (() -> Void)?
     var needsConsent: Bool { !defaults.bool(forKey:"reviewCloudConsent") }
-    var footerHeight: Int {
-        let notice = cloudNotice.isEmpty ? 0 : 24
-        guard let review else { return notice + (idlePhrase == nil ? 0 : 31) }
-        return notice + 39 + (expanded ? min(5,review.topics.count)*34 : (review.summary.count<=28 ? 20 : 38))
+    func footerHeight(compact: Bool) -> Int {
+        guard let review else { return idlePhrase == nil ? 0 : 31 }
+        if expanded { return 40 + min(3, review.topics.count) * 60 }
+        return compact || review.summary.count > 28 ? 79 : 61
     }
     init(defaults: UserDefaults = .standard,
          read: @escaping Reader = WorkHistory(home:FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".codex")).next,
