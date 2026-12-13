@@ -27,7 +27,7 @@ open "build/Codex 便利贴.app"
 
 ## 兼容性
 
-本项目是独立的社区工具，已验证环境为 Apple Silicon、macOS 27.0.1 和桌面版 26.1120.50957。它只读本机 Codex 数据库和轮次时间记录，数据结构可能随版本变化。Codex 在后台或空闲时也会刷新。读取中断时保留上次成功同步的列表和时间，Codex 退出后保留最后一次任务快照与工作回顾。阻塞输入仍归入进行中，待处理数统计等我审阅和待推进。网页端与远程云任务未接入。
+本项目是独立的社区工具，已验证环境为 Apple Silicon、macOS 27.0.1 和桌面版 26.1209.41427。它只读本机 Codex 数据库和轮次时间记录，数据结构可能随版本变化。Codex 在后台或空闲时也会刷新。读取中断时保留上次成功同步的列表和时间，Codex 退出后保留最后一次任务快照与工作回顾。阻塞输入仍归入进行中，待处理数统计等我审阅和待推进。网页端与远程云任务未接入。
 
 ## 工作回顾
 
@@ -50,4 +50,6 @@ python3 -m unittest discover -s TrialService
 
 默认使用临时签名。具备 Apple 发布凭据的维护者可设置 `DEVELOPER_ID_APPLICATION` 为 Developer ID Application 签名身份，设置 `NOTARY_PROFILE` 为 notarytool 钥匙串配置名，再运行同一脚本完成签名、公证和票据装订。
 
-产品页的三幅人物插图采用 Storyset 的 Bro 系列，按 Storyset 的素材许可使用。原图为 [Research paper](https://storyset.com/illustration/research-paper/bro)、[User research](https://storyset.com/illustration/user-research/bro) 和 [Programming](https://storyset.com/illustration/programming/bro)。
+网页中的演示标签交互基于 [Lucian UX/UI Prompt #416](https://lucianlabs.dev/uxui-prompt/#416)（MIT），保留了原作者署名。
+
+仓库保留的旧版人物插图采用 Storyset 的 Bro 系列，按 Storyset 的素材许可使用。原图为 [Research paper](https://storyset.com/illustration/research-paper/bro)、[User research](https://storyset.com/illustration/user-research/bro) 和 [Programming](https://storyset.com/illustration/programming/bro)。

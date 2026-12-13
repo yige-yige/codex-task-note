@@ -1,3 +1,110 @@
+// Lucian UX/UI Prompt #416 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#416
+const byId = (id) => document.getElementById(id);
+const note = byId('note');
+const count = byId('count');
+const tablist = document.querySelector('[role=tablist]');
+const thumb = tablist.querySelector('.u416-th');
+const tabs = Array.from(tablist.querySelectorAll('[role=tab]'));
+const panels = tabs.map((tab) => byId(tab.getAttribute('aria-controls')));
+const scenes = tabs.map((tab) => byId(tab.dataset.scene));
+const bookmark = document.querySelector('.save');
+const parked = document.querySelector('.parked');
+const review = document.querySelector('.fold');
+let current = 0;
+
+function disclose(button, target, open) {
+  target.hidden = !open;
+  button.setAttribute('aria-expanded', String(open));
+}
+
+count.addEventListener('click', () => disclose(count, note, note.hidden));
+
+// Bookmarking moves one item without changing the pending count.
+bookmark.addEventListener('click', () => {
+  byId('unread-paper').hidden = true;
+  parked.hidden = false;
+  parked.focus({ preventScroll: true });
+});
+parked.addEventListener('click', () => {
+  const target = byId('next-step');
+  disclose(parked, target, target.hidden);
+});
+
+function expandReview(open) {
+  disclose(review, byId('topics'), open);
+  review.querySelector('.summary').hidden = open;
+  review.querySelector('.arrow').textContent = open ? '⌃' : '⌄';
+}
+review.addEventListener('click', () => {
+  review.querySelector('.unread')?.remove();
+  expandReview(byId('topics').hidden);
+});
+
+function showScene(index) {
+  disclose(count, note, true);
+  scenes.forEach((scene, i) => {
+    scene.hidden = i !== index;
+  });
+  const { time, count: pending } = scenes[index].dataset;
+  byId('clock').textContent = time;
+  count.textContent = pending + ' 项待处理';
+  // Replay the bookmark demo on return, but keep the review marked as read.
+  byId('unread-paper').hidden = false;
+  parked.hidden = true;
+  disclose(parked, byId('next-step'), false);
+  expandReview(false);
+}
+
+function moveThumb(tab, direction) {
+  thumb.style.setProperty('--tl', direction > 0 ? '.62s' : '.38s');
+  thumb.style.setProperty('--tr', direction > 0 ? '.38s' : '.62s');
+  thumb.style.setProperty('--l', tab.offsetLeft + 'px');
+  thumb.style.setProperty('--r', tablist.clientWidth - tab.offsetLeft - tab.offsetWidth + 'px');
+}
+
+function select(index, focus = false) {
+  const tab = tabs[index];
+  if (index !== current) {
+    const direction = index > current ? 1 : -1;
+    const prior = panels[current],
+      next = panels[index];
+    prior.style.setProperty('--d', -direction);
+    prior.classList.remove('is-on');
+    next.style.transition = 'none';
+    next.style.setProperty('--d', direction);
+    void next.offsetWidth;
+    next.style.transition = '';
+    next.classList.add('is-on');
+    tabs.forEach((item, i) => {
+      item.setAttribute('aria-selected', String(index === i));
+      item.tabIndex = index === i ? 0 : -1;
+      panels[i].inert = index !== i;
+    });
+    moveThumb(tab, direction);
+    showScene(index);
+    current = index;
+  }
+  if (focus) tab.focus({ preventScroll: true });
+}
+
+tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));
+tablist.addEventListener('keydown', (event) => {
+  const destination = {
+    ArrowRight: (current + 1) % tabs.length,
+    ArrowLeft: (current + tabs.length - 1) % tabs.length,
+    Home: 0,
+    End: tabs.length - 1,
+  }[event.key];
+  if (destination === undefined) return;
+  event.preventDefault();
+  select(destination, true);
+});
+thumb.style.transition = 'none';
+moveThumb(tabs[current], 1);
+void thumb.offsetWidth;
+thumb.style.transition = '';
+
+// Allow copying each installation step, even if clipboard access is denied.
 const controls = document.querySelector('#copy-control');
 for (const block of document.querySelectorAll('.command-block')) {
   block.append(controls.content.cloneNode(true));
@@ -20,89 +127,8 @@ for (const block of document.querySelectorAll('.command-block')) {
       selection.addRange(range);
       status.textContent = '已选中命令，请手动复制';
     }
-    clearStatus = setTimeout(() => { status.textContent = ''; }, 3000);
+    clearStatus = setTimeout(() => {
+      status.textContent = '';
+    }, 3000);
   });
 }
-
-const count = document.querySelector('#menu-count');
-const preview = document.querySelector('#preview-note');
-count.addEventListener('click', () => {
-  preview.hidden = !preview.hidden;
-  count.setAttribute('aria-expanded', String(!preview.hidden));
-});
-
-const track = document.querySelector('.feature-track');
-const tabs = [...document.querySelectorAll('[role=tab]')];
-const panels = [...track.children];
-const touchLayout = matchMedia('(pointer: coarse)');
-function selectTab(index) {
-  tabs.forEach((tab, i) => {
-    const selected = i === index;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    panels[i].inert = !selected;
-    panels[i].dataset.side = selected ? 'current' : i < index ? 'before' : 'after';
-  });
-}
-function goToTab(index) {
-  if (!touchLayout.matches) track.scrollLeft = panels[index].offsetLeft - panels[0].offsetLeft;
-  selectTab(index);
-}
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => goToTab(index));
-  tab.addEventListener('keydown', event => {
-    const dest = { ArrowRight: (index + 1) % tabs.length,
-      ArrowLeft: (index + tabs.length - 1) % tabs.length,
-      Home: 0, End: tabs.length - 1 }[event.key];
-    if (dest === undefined) return;
-    event.preventDefault();
-    goToTab(dest);
-    tabs[dest].focus({preventScroll:true});
-  });
-});
-track.addEventListener('scroll', () => {
-  if (touchLayout.matches) return;
-  const index = Math.round(track.scrollLeft / track.clientWidth);
-  selectTab(Math.max(0, Math.min(index, tabs.length - 1)));
-}, {passive:true});
-selectTab(0);
-
-const bookmark = document.querySelector('#bookmark');
-const group = document.querySelector('#parked-group');
-bookmark.addEventListener('click', () => {
-  document.querySelector('#bookmark-example').hidden = true;
-  document.querySelector('#parked-example').hidden = false;
-  group.focus({preventScroll:true});
-});
-group.addEventListener('click', () => {
-  const task = document.querySelector('#parked-task');
-  task.hidden = !task.hidden;
-  group.setAttribute('aria-expanded', String(!task.hidden));
-});
-
-// On touchscreens let the browser own vertical panning, including over buttons.
-let gesture;
-let suppressClick = false;
-track.addEventListener('pointerdown', event => {
-  suppressClick = false;
-  if (event.pointerType === 'touch' && event.isPrimary && touchLayout.matches) {
-    gesture = {x: event.clientX, y: event.clientY, id: event.pointerId};
-  }
-});
-track.addEventListener('pointercancel', () => { gesture = undefined; });
-track.addEventListener('pointerup', event => {
-  if (gesture?.id !== event.pointerId) return;
-  const dx = event.clientX - gesture.x;
-  const dy = event.clientY - gesture.y;
-  gesture = undefined;
-  if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
-  suppressClick = true;
-  const current = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
-  goToTab(Math.max(0, Math.min(current - Math.sign(dx), tabs.length - 1)));
-});
-track.addEventListener('click', event => {
-  if (!suppressClick || event.detail === 0) return;
-  event.preventDefault();
-  event.stopPropagation();
-  suppressClick = false;
-}, true);

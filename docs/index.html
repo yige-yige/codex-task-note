@@ -1,69 +1,417 @@
+<!-- Lucian UX/UI Prompt #416 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#416 -->
 <!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#faf9f5">
-<title>任务便利贴 · Codex 的 Mac 菜单栏助手</title>
-<meta name="description" content="在 Mac 菜单栏查看 Codex 任务的状态和用时，审阅结果，把下一步留到稍后。">
-<link rel="stylesheet" href="style.css">
-</head>
-<body id="top">
-<header class="wrap"><a class="brand" href="#top"><i aria-hidden="true"></i>任务便利贴</a><nav aria-label="主导航"><a href="#features">功能</a><a href="#uses">使用场景</a><a href="https://github.com/yige-yige/codex-task-note">GitHub <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav></header>
-<main class="wrap">
-<section class="hero" aria-labelledby="headline">
-  <div class="hero-copy"><h1 id="headline">同时跑几个<br>Codex 任务，<br><em>也能心里有数</em></h1>
-  <p class="lead">多线任务并行，帮助你更快捡起思绪</p>
-  <div class="actions"><a class="download" href="https://github.com/yige-yige/codex-task-note/releases/latest/download/CodexTaskNote-macOS.dmg"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 Mac 版</a><a class="source-link" href="https://github.com/yige-yige/codex-task-note">在 GitHub 查看源码 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div><p class="requirements">Apple Silicon · macOS 14+ · 需本机 Codex 桌面 App</p></div>
-  <div class="desktop" role="group" aria-label="Mac 桌面便利贴操作预览">
-    <div class="menu"><span aria-hidden="true">● ● ●</span><b>文稿编辑</b><button id="menu-count" aria-expanded="true" aria-controls="preview-note">1 项待处理</button></div>
-    <div class="manuscript" aria-hidden="true"><div class="doc-tools"><i></i><i></i><i></i><span>研究笔记</span></div><div class="paper"><small>研究方法</small><h3>文献方法对照</h3><div class="rule"></div><h4>样本与研究设计</h4><p>整理访谈观察与论文中的研究方法，记录不同样本的选择依据。</p><div class="lines"></div><h4>方法比较</h4><div class="doc-table"><span>研究方法</span><span>观察指标</span><span>半结构访谈</span><span>主题归纳</span></div></div></div>
-    <div class="preview-note" id="preview-note"><div class="note-head"><strong>任务便利贴</strong><span aria-hidden="true"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 3 9 3-3 3-1 5 2 3-11-4 4-1 2-6zM9 15l-2 6"/></svg><b>···</b></span></div><div class="task-row"><strong>竞品定价对照</strong><span class="status review">等我审阅</span><time>03:34</time></div><div class="task-row"><strong>文献方法对照</strong><span class="status running">本轮进行中</span><time>08:12</time></div></div>
-  </div>
-</section>
-<section id="features" aria-label="功能展示">
-  <div class="tabs" role="tablist" aria-label="选择功能"><button type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>看进度</button>
-<button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v13H9l-5 3z"/><path d="m8 11 3 3 5-6"/></svg>等我处理</button>
-<button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5h11v16l-5.5-4-5.5 4z"/></svg>留住下一步</button></div>
-  <div class="feature-track"><article role="tabpanel" id="panel-0" aria-labelledby="tab-0" class="feature-panel"><div class="feature-copy"><h2>刚才开的任务，跑多久了？</h2><p>一个codex对话对应便利贴上的一行<br>帮你记住每个任务的状态和用时<br>方便多线任务来回切换
-  </p></div><div class="feature-visual"><div class="mini-panel"><div class="mini-heading">任务便利贴</div><div class="task-row"><strong>文献方法对照</strong><span class="status running">本轮进行中</span><time>08:12</time></div></div></div></article>
-<article role="tabpanel" id="panel-1" aria-labelledby="tab-1" class="feature-panel"><div class="feature-copy"><h2>哪项已经完成，等我看结果？</h2><p>已有结果的任务显示「等我审阅」<br>正在运行的的对话显示为「本轮进行中」<br>点击任务行可回到对应对话</p></div><div class="feature-visual"><div class="mini-panel"><div class="mini-heading">任务便利贴<span>2 项待处理</span></div><div class="task-row"><strong>排查导出报错</strong><span class="status review">等我审阅</span><time>02:19</time></div><div class="task-row"><strong>竞品定价对照</strong><span class="status review">等我审阅</span><time>03:34</time></div></div></div></article>
-<article role="tabpanel" id="panel-2" aria-labelledby="tab-2" class="feature-panel"><div class="feature-copy"><h2>结果看过了，留给明天接着做</h2><p>点「 ✓ 」，划去这项任务<br>点「书签」，保留任务并标记为“待处理”<br>原对话内发出新指令，自动加入便利贴</p></div><div class="feature-visual"><div class="mini-panel"><div class="mini-heading">任务便利贴<span>1 项待处理</span></div>
-  <div id="bookmark-example"><div class="task-row"><strong>竞品定价对照</strong><span class="status review">等我审阅</span><time>03:34</time></div><button id="bookmark" class="mark"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5h11v16l-5.5-4-5.5 4z"/></svg>待推进</button></div>
-  <div id="parked-example" hidden><button id="parked-group" aria-controls="parked-task" aria-expanded="false"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5h11v16l-5.5-4-5.5 4z"/></svg>待推进下一步 · 1<span class="chevron">›</span></button><div id="parked-task" hidden><div class="task-row"><strong>竞品定价对照</strong><span class="status parked">待推进下一步</span><time>03:34</time></div></div></div></div></div></article></div>
-</section>
-<section id="uses" aria-labelledby="story-heading"><h2 id="story-heading" class="section-title">当你切去做另一件事时</h2><article class="story"><img src="media/research-paper-bro.svg" width="156" height="156" loading="lazy" alt=""><div class="story-title"><span>写论文</span><h3>Agent 帮你干杂活，你的思考留给用武之地</h3></div><p>多线任务并行，最烦恼切换窗口打断思绪<br>便利贴列出每项进度，瞥眼角落就能看见</p><div class="example"><div class="task-row"><strong>文献方法对照</strong><span class="status running">本轮进行中</span><time>08:12</time></div></div></article>
-<article class="story"><img src="media/user-research-bro.svg" width="156" height="156" loading="lazy" alt=""><div class="story-title"><span>做调研</span><h3>帮你记住进度，解放脑容量</h3></div><p>已做完多个案头研究，但你还想再聊聊<br>点「书签」，聊完再从「待推进下一步」找回对话</p><div class="example"><div class="task-row"><strong>竞品定价对照</strong><span class="status parked">待推进下一步</span></div></div></article>
-<article class="story"><img src="media/programming-bro.svg" width="156" height="156" loading="lazy" alt=""><div class="story-title"><span>做开发</span><h3>摸鱼与工作，无痛衔接</h3></div><p>五个对话一起跑，让便利贴帮你盯进度<br>点击便利贴上的那一行，即可回到相应对话</p><div class="example"><div class="task-row"><strong>排查导出报错</strong><span class="status review">等我审阅</span><time>02:19</time></div></div></article></section>
-<section id="install" aria-labelledby="install-heading">
-  <div class="install-top"><div><h2 class="section-title" id="install-heading">把便利贴放进你的<br>Mac 菜单栏</h2><a class="download" href="https://github.com/yige-yige/codex-task-note/releases/latest/download/CodexTaskNote-macOS.dmg"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 Mac 版</a><p class="requirements">Apple Silicon · macOS 14+ · 需本机 Codex 桌面 App</p></div>
-  <div><ol class="steps"><li>打开下载的 DMG</li><li>将「任务便利贴」拖入「应用程序」</li><li>打开 Codex 桌面 App，启动便利贴，点击菜单栏里的「N 项待处理」</li></ol>
-  <p class="security">实测 Apple M2、macOS 27.0.1、Codex 26.1120.50957<br>此版本使用临时签名，未经 Apple 公证<br>若首次启动被拦截，确认来源可信后，可在「系统设置 → 隐私与安全性」中为本应用选择「仍要打开」<a href="https://support.apple.com/zh-cn/102445">Apple 操作说明 ↗</a></p></div></div>
-  <details><summary>从源码安装</summary><p>未安装 Apple 命令行工具的用户请先完成第 1 步，已安装的用户直接从第 2 步开始</p><ol class="install-steps">
-  <li><strong>安装 Apple 命令行工具</strong>
-    <p>打开 Mac 上的「终端」，运行下面的命令，按弹窗提示完成安装</p>
-    <div class="command-block"><pre><code>xcode-select --install</code></pre></div>
-  </li>
-  <li><strong>安装并启动任务便利贴</strong>
-    <p>打开 Codex 桌面 App，将下面四行命令一起复制到终端，按回车执行</p>
-    <div class="command-block"><pre><code>git clone https://github.com/yige-yige/codex-task-note.git
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#fbfaf4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#172921" media="(prefers-color-scheme: dark)" />
+    <title>任务便利贴 · Codex 的 Mac 菜单栏助手</title>
+    <meta name="description" content="在 Mac 菜单栏查看多个 Codex 对话的进度、收藏任务、回顾上次的工作成果" />
+    <link rel="stylesheet" href="style.css?v=1.3.0" />
+    <script src="demo.js?v=1.3.0" defer></script>
+  </head>
+  <body id="top">
+    <div class="wrap">
+      <header>
+        <a href="#top" class="brand"
+          ><svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="1024"
+            height="1024"
+            viewBox="0 0 1024 1024"
+          >
+            <rect x="105" y="115" width="814" height="814" rx="184" fill="#9c8848" />
+            <rect x="105" y="95" width="814" height="814" rx="184" fill="#f9e496" />
+            <path
+              d="M270 370h480M270 500h325"
+              fill="none"
+              stroke="#604f28"
+              stroke-width="48"
+              stroke-linecap="round"
+            />
+            <path
+              d="M613 908q46-14 46-72v-79q0-57 57-57h91q69 0 107-53-10 102-95 178-89 78-206 83Z"
+              fill="#d7ad49"
+            />
+          </svg>
+          任务便利贴</a
+        >
+        <nav aria-label="主导航">
+          <a href="#demo">试一试</a><a href="#install">安装说明</a
+          ><a href="https://github.com/yige-yige/codex-task-note">GitHub ↗</a>
+        </nav>
+      </header>
+      <main>
+        <section class="hero" aria-labelledby="headline">
+          <div class="intro">
+            <h1 id="headline">
+              Codex 在跑，<br />你<span
+                >接着写<svg aria-hidden="true" viewBox="0 0 240 24" preserveAspectRatio="none">
+                  <path d="M2 10Q93 0 233 5L238 18Q161 13 5 23Z" />
+                  <path d="M6 13Q105 2 234 4L240 9Q130 6 0 20Z" /></svg
+              ></span>
+            </h1>
+            <p class="lead">把多个 Codex 对话放进 Mac 菜单栏<br />哪项还在跑，哪项有了结果，抬眼就知道</p>
+            <div class="actions">
+              <a
+                class="download"
+                href="https://github.com/yige-yige/codex-task-note/releases/latest/download/CodexTaskNote-macOS.dmg"
+                ><svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+                >下载 Mac 版</a
+              ><a href="#install">首次安装指南 ↗</a>
+            </div>
+            <p class="requirements">macOS 14+　·　M 系列芯片　·　需 Codex 桌面 App</p>
+          </div>
+          <figure id="demo" tabindex="-1" aria-label="切换时间体验任务便利贴，内容均为示例">
+            <div class="frame">
+              <img class="hills" src="media/hills.svg" alt="" width="800" height="500" />
+              <div class="bar">
+                <b>文稿编辑</b><span>文件</span><span>编辑</span><span>视图</span>
+                <button id="count" aria-expanded="true" aria-controls="note">1 项待处理</button>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 28 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                >
+                  <rect x="1" y="3" width="23" height="12" rx="3" />
+                  <path d="M26 7v4" />
+                  <rect x="3.6" y="5.5" width="15" height="7" rx="1.3" fill="currentColor" stroke="none" />
+                </svg>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                >
+                  <path d="M1 6Q12 -2 23 6M5 11Q12 5 19 11M9 16Q12 13 15 16" />
+                </svg>
+                <b id="clock">10:24</b>
+              </div>
+              <div class="doc" aria-hidden="true">
+                <div class="toolbar"><i></i><i></i><i></i>研究笔记</div>
+                <div class="paper">
+                  <small>第三章　用户研究</small>
+                  <h2>被打断的思路</h2>
+                  <p>等结果时，人们往往会先去写下一段，或是翻出上一次的笔记</p>
+                  <p>切回窗口，<span class="mark">刚才写到哪了？</span><i class="caret"></i></p>
+                </div>
+              </div>
+              <div id="note" class="note">
+                <div class="noteTitle">
+                  <strong>任务便利贴</strong
+                  ><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 3h12v2l-2 2v6l3 2v2H5v-2l3-2V7L6 5Z" />
+                    <path stroke="currentColor" stroke-width="1.7" d="M12 16v7" /></svg
+                  ><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6" fill="none" />
+                    <circle cx="7.5" cy="12" r="1.4" />
+                    <circle cx="12" cy="12" r="1.4" />
+                    <circle cx="16.5" cy="12" r="1.4" />
+                  </svg>
+                </div>
+                <div id="rows" aria-live="polite">
+                  <div id="writing" data-time="10:24" data-count="1">
+                    <div class="row">
+                      <strong>访谈记录整理</strong><span>等我审阅</span><time datetime="PT3M34S">03:34</time>
+                    </div>
+                    <div class="row">
+                      <strong>文献方法对照</strong><span class="running">本轮进行中</span
+                      ><time datetime="PT8M12S">08:12</time>
+                    </div>
+                  </div>
+                  <div id="results" data-time="10:27" data-count="2" hidden>
+                    <div id="unread-paper">
+                      <div class="row">
+                        <strong>文献方法对照</strong><span>等我审阅</span
+                        ><time datetime="PT11M6S">11:06</time>
+                      </div>
+                      <button class="save" title="将文献方法对照留到下午">
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M5 3H19V21L12 16L5 21Z" /></svg
+                        >待推进
+                      </button>
+                    </div>
+                    <div class="row">
+                      <strong>访谈记录整理</strong><span>等我审阅</span><time datetime="PT3M34S">03:34</time>
+                    </div>
+                    <button class="parked" aria-expanded="false" aria-controls="next-step" hidden>
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M5 3H19V21L12 16L5 21Z" /></svg
+                      >待推进下一步 · 1<span aria-hidden="true">›</span>
+                    </button>
+                    <div id="next-step" hidden>
+                      <div class="row">
+                        <strong>文献方法对照</strong><span class="next">待推进下一步</span
+                        ><time datetime="PT11M6S">11:06</time>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="return" data-time="13:40" data-count="0" hidden>
+                    <div class="row">
+                      <strong>文献方法对照</strong><span class="running">本轮进行中</span
+                      ><time datetime="PT0M15S">00:15</time>
+                    </div>
+                    <button class="fold" aria-expanded="false" aria-controls="topics">
+                      <span class="reviewTop"
+                        ><b>工作回顾</b><i role="img" aria-label="未读" class="unread"></i>
+                        <small>今天 10:16 – 10:27</small><span class="arrow" aria-hidden="true">⌄</span>
+                      </span>
+                      <span class="summary">4 篇论文的方法已整理，2 篇未报告样本量</span>
+                      <span id="topics" hidden>
+                        <span class="topic"
+                          ><small>文献方法对照</small>4 篇论文的方法已整理，2 篇未报告样本量</span
+                        >
+                        <span class="topic"
+                          ><small>访谈记录整理</small>已按「切换窗口」和「恢复思路」归类</span
+                        >
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="below">
+              <div class="ux u416">
+                <div class="u416-tl" role="tablist" aria-label="选择演示时刻">
+                  <span class="u416-th" aria-hidden="true"></span>
+                  <button
+                    id="tab-writing"
+                    aria-controls="hint-writing"
+                    data-scene="writing"
+                    type="button"
+                    role="tab"
+                    class="u416-tab"
+                    aria-selected="true"
+                  >
+                    写正文时
+                  </button>
+                  <button
+                    id="tab-results"
+                    aria-controls="hint-results"
+                    data-scene="results"
+                    type="button"
+                    role="tab"
+                    class="u416-tab"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    有新结果
+                  </button>
+                  <button
+                    id="tab-return"
+                    aria-controls="hint-return"
+                    data-scene="return"
+                    type="button"
+                    role="tab"
+                    class="u416-tab"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    午休回来
+                  </button>
+                </div>
+                <div class="u416-pv">
+                  <div
+                    class="u416-pn is-on"
+                    role="tabpanel"
+                    id="hint-writing"
+                    aria-labelledby="tab-writing"
+                    tabindex="0"
+                  >
+                    点菜单栏数字，试试收起便利贴
+                  </div>
+                  <div
+                    class="u416-pn"
+                    role="tabpanel"
+                    id="hint-results"
+                    inert
+                    aria-labelledby="tab-results"
+                    tabindex="0"
+                  >
+                    点「待推进」，把问题留到下午
+                  </div>
+                  <div
+                    class="u416-pn"
+                    role="tabpanel"
+                    id="hint-return"
+                    inert
+                    aria-labelledby="tab-return"
+                    tabindex="0"
+                  >
+                    再发一条指令后，点开「工作回顾」
+                  </div>
+                </div>
+              </div>
+            </figcaption>
+          </figure>
+        </section>
+        <section id="uses" class="guide" aria-label="使用场景">
+          <article>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 44 44"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="22" cy="24" r="15" fill="var(--accent)" stroke="none" />
+              <circle cx="19" cy="21" r="15" />
+              <path d="M19 11v10l6 4M4 7l3-3M31 4l3 3" />
+            </svg>
+            <h2>写论文，先把这段写完</h2>
+            <p>让 Codex 整理文献，把便利贴钉在屏幕角落，对照表做好了，再点那一行回到原对话</p>
+          </article>
+          <article>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 44 44"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 10H35V41L23 34L12 41Z" fill="var(--accent)" stroke="none" />
+              <path d="M8 8q0-3 3-3h17q3 0 3 3v28l-12-7-11 7Z" />
+              <path d="M14 17l4 4 7-8" />
+            </svg>
+            <h2>做调研，留个问题给下午</h2>
+            <p>马上要进访谈，没空追问样本量？点一下书签，回来从「待推进下一步」找回它</p>
+          </article>
+          <article>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 44 44"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="11" y="11" width="28" height="28" rx="6" fill="var(--accent)" stroke="none" />
+              <path d="M6 7v10h10M7 16a15 15 0 1 1 0 11M21 14v8l7 3" />
+            </svg>
+            <h2>做开发，接上上午的思路</h2>
+            <p>隔了至少一小时再给 Codex 发消息，展开「工作回顾」，看看还有哪些测试没跑</p>
+          </article>
+        </section>
+        <section id="install" aria-labelledby="install-heading">
+          <div class="install-top">
+            <div>
+              <h2 class="section-title" id="install-heading">把便利贴放进你的<br />Mac 菜单栏</h2>
+              <a
+                class="download"
+                href="https://github.com/yige-yige/codex-task-note/releases/latest/download/CodexTaskNote-macOS.dmg"
+                ><svg
+                  aria-hidden="true"
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+                >下载 Mac 版</a
+              >
+              <p class="requirements">macOS 14+　·　M 系列芯片　·　需 Codex 桌面 App</p>
+            </div>
+            <div>
+              <ol class="steps">
+                <li>打开下载的 DMG</li>
+                <li>将「任务便利贴」拖入「应用程序」</li>
+                <li>打开 Codex 桌面 App，启动便利贴，点击菜单栏里的「N 项待处理」</li>
+              </ol>
+              <p class="security">
+                实测 Apple M2、macOS 27.0.1、Codex 26.1209.41427<br />此版本使用临时签名，未经 Apple 公证<br />若首次启动被拦截，确认来源可信后，可在「系统设置
+                → 隐私与安全性」中为本应用选择「仍要打开」<a href="https://support.apple.com/zh-cn/102445"
+                  >Apple 操作说明 ↗</a
+                >
+              </p>
+            </div>
+          </div>
+          <details>
+            <summary>从源码安装</summary>
+            <p>未安装 Apple 命令行工具的用户请先完成第 1 步，已安装的用户直接从第 2 步开始</p>
+            <ol class="install-steps">
+              <li>
+                <strong>安装 Apple 命令行工具</strong>
+                <p>打开 Mac 上的「终端」，运行下面的命令，按弹窗提示完成安装</p>
+                <div class="command-block">
+                  <pre><code>xcode-select --install</code></pre>
+                </div>
+              </li>
+              <li>
+                <strong>安装并启动任务便利贴</strong>
+                <p>打开 Codex 桌面 App，将下面四行命令一起复制到终端，按回车执行</p>
+                <div class="command-block">
+                  <pre><code>git clone https://github.com/yige-yige/codex-task-note.git
 cd codex-task-note
 ./build.sh
-open "build/Codex 便利贴.app"</code></pre></div>
-  </li>
-  <li><strong>展开便利贴</strong>
-    <p>在 Mac 菜单栏点击「N 项待处理」<br>点便利贴上的图钉，即可将它固定在屏幕角落</p>
-  </li>
-</ol>
-<template id="copy-control">
-  <button type="button" class="copy-command" title="复制命令">
-    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-      <rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/>
-    </svg>
-  </button>
-  <span class="copy-status" role="status"></span>
-</template></details>
-</section>
-</main>
-<footer class="wrap"><a class="brand" href="#top"><i aria-hidden="true"></i>任务便利贴</a><div><a href="https://github.com/yige-yige/codex-task-note">GitHub</a><a href="https://github.com/yige-yige/codex-task-note/releases/latest">Release 说明</a><a href="https://storyset.com/">Illustrations by Storyset</a></div></footer>
-<script src="demo.js"></script>
-</body></html>
+open "build/Codex 便利贴.app"</code></pre>
+                </div>
+              </li>
+              <li>
+                <strong>展开便利贴</strong>
+                <p>在 Mac 菜单栏点击「N 项待处理」<br />点便利贴上的图钉，即可将它固定在屏幕角落</p>
+              </li>
+            </ol>
+            <template id="copy-control">
+              <button type="button" class="copy-command" title="复制命令">
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                >
+                  <rect x="8" y="8" width="12" height="13" rx="2" />
+                  <path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3" />
+                </svg>
+              </button>
+              <span class="copy-status" role="status"></span>
+            </template>
+          </details>
+        </section>
+      </main>
+      <footer>
+        <span>工作回顾默认在本机整理，云端摘要可选</span
+        ><a href="https://github.com/yige-yige/codex-task-note/releases/latest">查看 v1.3.0 发行说明 ↗</a>
+      </footer>
+    </div>
+  </body>
+</html>
